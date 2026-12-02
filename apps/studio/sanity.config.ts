@@ -2,7 +2,9 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { ArrayClearInput } from "./components/ArrayClearInput";
+import { BookmarkAction } from "./documentActions/bookmarkAction";
 import { unsetFieldAction } from "./fieldActions/unsetFieldAction";
+import { BOOKMARKABLE_TYPES, BOOKMARKS_TYPE } from "./lib/bookmarks";
 import { tourPlugin } from "./plugins/studio-tour";
 import { schemaTypes } from "./schemaTypes";
 import { structure } from "./structure";
@@ -41,6 +43,10 @@ export default defineConfig({
   },
 
   document: {
+    actions: (prev, { schemaType }) =>
+      BOOKMARKABLE_TYPES.includes(schemaType) ? [...prev, BookmarkAction] : prev,
+    newDocumentOptions: (prev) =>
+      prev.filter((item) => item.templateId !== BOOKMARKS_TYPE),
     unstable_fieldActions: (prev) => [...prev, unsetFieldAction],
   },
 

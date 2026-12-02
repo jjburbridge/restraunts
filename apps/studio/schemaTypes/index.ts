@@ -4,5 +4,6 @@ import {cuisine} from './cuisine'
 import {tag} from './tag'
 import {feature} from './feature'
 import {address} from './address'
+import {bookmarks} from './bookmarks'
 
-export const schemaTypes = [restaurant, location, cuisine, tag, feature, address]
+export const schemaTypes = [restaurant, location, cuisine, tag, feature, address, bookmarks]
