@@ -12,6 +12,7 @@ out/
 # sanity
 dist/
 .sanity/
+*.ndjson
 
 # env
 .env
